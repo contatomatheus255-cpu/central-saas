@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Identidade visual da Central: clara, minimalista e profissional.
+ * Azul = ações e números. Violeta = tudo o que é inteligência artificial.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  /* superfícies */
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafbfc;
+  --color-line: #e7e9ee;
+  --color-line-strong: #d8dbe2;
+
+  /* texto (todos com contraste mínimo de 4,5:1 sobre branco, cinza e lilás) */
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #4d5b70;
+  --color-subtle: #5e6b7f;
+
+  /* azul: ações e números */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-500: #4263eb;
+  --color-brand-600: #3b5bdb;
+  --color-brand-700: #364fc7;
+
+  /* violeta: inteligência artificial */
+  --color-ai-50: #f5f3ff;
+  --color-ai-100: #ece8ff;
+  --color-ai-200: #d9d0fe;
+  --color-ai-500: #7c5cfc;
+  --color-ai-600: #6d4aee;
+  --color-ai-700: #5a3bd1;
+
+  /* variação positiva / negativa */
+  --color-up: #0a7350;
+  --color-up-50: #ecfdf5;
+  --color-down: #b8323a;
+  --color-down-50: #fef2f2;
+  --color-warn: #8a5a0f;
+  --color-warn-50: #fffbeb;
+
+  --radius-card: 12px;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.03);
+  --shadow-pop: 0 10px 30px -12px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.05);
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
 }
